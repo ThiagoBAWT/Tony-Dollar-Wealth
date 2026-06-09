@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="620" height="160">
+
+  <!-- Background branco -->
+  <rect width="620" height="160" fill="white"/>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MARCA: Diamante aninhado (gem mark)     -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- Diamante externo preenchido -->
+  <polygon points="78,14 148,80 78,146 8,80" fill="#004579"/>
+
+  <!-- Diamante interno (recorte branco) -->
+  <polygon points="78,37 117,80 78,123 39,80" fill="white"/>
+
+  <!-- Ponto central sólido -->
+  <circle cx="78" cy="80" r="5.5" fill="#004579"/>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- SEPARADOR VERTICAL                      -->
+  <!-- ═══════════════════════════════════════ -->
+  <line x1="167" y1="30" x2="167" y2="130" stroke="#004579" stroke-width="1.5"/>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- TIPOGRAFIA                               -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- Nome: GUILHERME SUPERTI — peso fino, rastreado -->
+  <text
+    x="190" y="74"
+    font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif"
+    font-size="21"
+    font-weight="300"
+    fill="#004579"
+    letter-spacing="5"
+  >GUILHERME SUPERTI</text>
+
+  <!-- Linha divisória fina sob o nome -->
+  <line x1="190" y1="88" x2="570" y2="88" stroke="#004579" stroke-width="0.8" opacity="0.55"/>
+
+  <!-- Palavra principal: WEALTH — bold, espaçado -->
+  <text
+    x="190" y="120"
+    font-family="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif"
+    font-size="28"
+    font-weight="bold"
+    fill="#004579"
+    letter-spacing="16"
+  >WEALTH</text>
+
+</svg>

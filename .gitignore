@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Temp files
+.tmp/
+temporary screenshots/
+*.png
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+
+# Claude internal
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

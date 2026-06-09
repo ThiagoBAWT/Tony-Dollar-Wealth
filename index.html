@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guilherme Superti Wealth | Multi Family Office Independente</title>
+  <meta name="description" content="Inteligência Financeira. Planejamento patrimonial e gestão de riqueza com método, disciplina e verdade.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy-dark:  #001829;
+      --navy:       #004579;
+      --gold:       #c4a35a;
+      --gold-light: #dfc07a;
+      --cream:      #fafaf6;
+      --bg-alt:     #f3f2ed;
+      --text-dark:  #0d0d0d;
+      --text-mid:   #4a4a4a;
+      --text-light: #8a8a8a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────────────────
+       NAVBAR
+    ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled {
+      background: rgba(0, 24, 41, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 14px 56px;
+      border-bottom-color: rgba(196,163,90,0.18);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 10px 26px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy-dark); }
+
+    /* ──────────────────────────────────────────
+       HERO
+    ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: #010f1e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 130px 24px 100px;
+      overflow: hidden;
+    }
+
+    /* Canvas beam layer */
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      filter: blur(15px);
+    }
+
+    /* Subtle vignette overlay so text stays legible */
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 50%, transparent 40%, rgba(1,15,30,0.65) 100%);
+    }
+
+    .hero-logo {
+      margin-bottom: 52px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.2s forwards;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(34px, 4.8vw, 62px);
+      font-weight: 300;
+      color: white;
+      line-height: 1.22;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.7s forwards;
+    }
+    .hero-headline em { font-style: italic; color: var(--gold-light); }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.55);
+      max-width: 500px;
+      margin: 0 auto 52px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 17px 44px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .btn-outline-white {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.75);
+      padding: 17px 44px;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-outline-white:hover { border-color: rgba(255,255,255,0.7); color: white; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.25);
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 1.9s forwards;
+    }
+    .hero-scroll span {
+      display: block;
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(196,163,90,0.5), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    /* ──────────────────────────────────────────
+       STATS BAND
+    ────────────────────────────────────────── */
+    .stats-band {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(196,163,90,0.2);
+      border-bottom: 1px solid rgba(196,163,90,0.2);
+      display: flex;
+      justify-content: center;
+    }
+    .stat-item {
+      padding: 52px 64px;
+      text-align: center;
+      border-right: 1px solid rgba(196,163,90,0.12);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+
+    /* ──────────────────────────────────────────
+       SHARED SECTION
+    ────────────────────────────────────────── */
+    section { padding: 112px 56px; }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3.5vw, 48px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--navy-dark);
+      margin-bottom: 20px;
+    }
+    .sec-title.light { color: white; }
+    .rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 36px;
+    }
+    .rule.center { margin-left: auto; margin-right: auto; }
+    .lead {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+    .lead.light { color: rgba(255,255,255,0.6); }
+
+    /* ──────────────────────────────────────────
+       ABOUT
+    ────────────────────────────────────────── */
+    .about-section { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 88px;
+      align-items: center;
+    }
+    .about-visual { display: flex; flex-direction: column; gap: 28px; }
+
+    .gem-svg { width: 100%; max-width: 300px; display: block; }
+
+    .blockquote-box {
+      background: var(--navy-dark);
+      padding: 44px 44px 44px 56px;
+      position: relative;
+    }
+    .blockquote-box::before {
+      content: '\201C';
+      position: absolute;
+      top: 12px; left: 32px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 96px;
+      color: var(--gold);
+      opacity: 0.35;
+      line-height: 1;
+    }
+    .blockquote-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.65;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .tag {
+      border: 1px solid rgba(0,69,121,0.22);
+      padding: 7px 16px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    /* ──────────────────────────────────────────
+       SERVICES
+    ────────────────────────────────────────── */
+    .services-section { background: var(--navy-dark); }
+    .services-header { margin-bottom: 56px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(196,163,90,0.1);
+    }
+    .service-card {
+      background: #010f1e;
+      padding: 40px 28px 36px;
+      border-top: 2px solid transparent;
+      transition: background 0.35s, border-top-color 0.35s, transform 0.35s;
+    }
+    .service-card:hover {
+      background: rgba(196,163,90,0.06);
+      border-top-color: var(--gold);
+      transform: translateY(-6px);
+    }
+    .svc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 300;
+      color: rgba(196,163,90,0.25);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .svc-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .svc-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ──────────────────────────────────────────
+       VALUES
+    ────────────────────────────────────────── */
+    .values-section { background: var(--cream); }
+    .values-header { text-align: center; margin-bottom: 72px; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 48px 32px;
+    }
+    .value-item { text-align: center; }
+    .v-roman {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+    .v-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .v-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text-mid);
+    }
+
+    /* ──────────────────────────────────────────
+       MISSION BANNER
+    ────────────────────────────────────────── */
+    .mission-section {
+      background: var(--navy);
+      text-align: center;
+      padding: 100px 56px;
+    }
+    .mission-inner { max-width: 820px; margin: 0 auto; }
+    .mission-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 300;
+      color: white;
+      line-height: 1.4;
+      margin: 28px 0 36px;
+    }
+    .mission-highlight { color: var(--gold-light); font-style: italic; }
+    .mission-sub {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.95;
+      color: rgba(255,255,255,0.55);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ──────────────────────────────────────────
+       PARA QUEM
+    ────────────────────────────────────────── */
+    .target-section { background: var(--bg-alt); }
+    .target-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .target-list { list-style: none; margin-top: 36px; }
+    .target-list li {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(0,69,121,0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+    .target-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      margin-top: 9px;
+    }
+    .cta-box {
+      background: var(--navy-dark);
+      padding: 60px 52px;
+      position: sticky;
+      top: 108px;
+    }
+    .cta-box-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .cta-box-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 300;
+      color: white;
+      line-height: 1.3;
+      margin-bottom: 24px;
+    }
+    .cta-box-text {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 40px;
+    }
+
+    /* ──────────────────────────────────────────
+       CONTACT
+    ────────────────────────────────────────── */
+    .contact-section { background: var(--cream); }
+    .contact-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+
+    .contact-lead {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-mid);
+      margin: 20px 0 48px;
+    }
+
+    .form-wrap { text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: white;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-bottom: 2px solid rgba(0,0,0,0.08);
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, border-bottom-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.25s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--navy-dark); }
+    .form-submit:disabled { background: var(--navy-dark); cursor: default; }
+
+    .success-msg {
+      display: none;
+      background: rgba(0,69,121,0.06);
+      border-left: 3px solid var(--navy);
+      padding: 18px 24px;
+      font-size: 14px;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+    .success-msg.show { display: block; }
+
+    .or-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 32px 0;
+      color: var(--text-light);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .or-line::before, .or-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #25d366;
+      color: white;
+      padding: 18px 32px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .wa-btn:hover { background: #1eb55a; transform: translateY(-2px); }
+
+    /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+    footer {
+      background: var(--navy-dark);
+      padding: 72px 56px 40px;
+      border-top: 1px solid rgba(196,163,90,0.15);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+    }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      margin-top: 16px;
+    }
+    .footer-contact p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 2.2;
+      color: rgba(255,255,255,0.4);
+      text-align: right;
+    }
+    .footer-contact a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-contact a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 48px auto 0;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.2);
+    }
+    .footer-disc {
+      font-size: 10px;
+      color: rgba(255,255,255,0.15);
+      line-height: 1.6;
+      max-width: 440px;
+      text-align: right;
+    }
+
+    /* ──────────────────────────────────────────
+       FLOATING WHATSAPP
+    ────────────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      z-index: 90;
+      transition: transform 0.2s;
+      text-decoration: none;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+
+    /* ──────────────────────────────────────────
+       ANIMATIONS
+    ────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); transform-origin: top; }
+      50%       { opacity: 0.15; transform: scaleY(0.4); transform-origin: top; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ──────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────── */
+    @media (max-width: 1080px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+      .values-grid   { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      section        { padding: 80px 24px; }
+      nav            { padding: 16px 24px; }
+      nav.scrolled   { padding: 12px 24px; }
+      .nav-links     { display: none; }
+      .about-grid    { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid   { grid-template-columns: repeat(2, 1fr); }
+      .target-grid   { grid-template-columns: 1fr; }
+      .cta-box       { position: static; }
+      .form-row      { grid-template-columns: 1fr; }
+      .footer-inner  { flex-direction: column; }
+      .footer-contact p { text-align: left; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .footer-disc   { text-align: left; max-width: 100%; }
+      .stats-band    { flex-direction: column; }
+      .stat-item     { border-right: none; border-bottom: 1px solid rgba(196,163,90,0.12); }
+      .stat-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 520px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .values-grid   { grid-template-columns: 1fr; }
+      .hero-actions  { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════ NAVBAR ════════════════ -->
+<nav id="navbar">
+  <a href="#" aria-label="Guilherme Superti Wealth — início">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="196" height="50">
+      <polygon points="78,14 148,80 78,146 8,80" fill="white"/>
+      <polygon points="78,37 117,80 78,123 39,80" fill="#001829"/>
+      <circle cx="78" cy="80" r="5.5" fill="white"/>
+      <line x1="167" y1="30" x2="167" y2="130" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+      <text x="190" y="74" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="21" font-weight="300" fill="white" letter-spacing="5">GUILHERME SUPERTI</text>
+      <line x1="190" y1="88" x2="570" y2="88" stroke="white" stroke-width="0.8" opacity="0.3"/>
+      <text x="190" y="120" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="28" font-weight="bold" fill="white" letter-spacing="16">WEALTH</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#para-quem">Para Quem</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Agendar Conversa</a>
+</nav>
+
+
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-logo">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="440" height="113" style="max-width:88vw;height:auto;">
+      <polygon points="78,14 148,80 78,146 8,80" fill="white"/>
+      <polygon points="78,37 117,80 78,123 39,80" fill="rgba(255,255,255,0.06)" stroke="rgba(196,163,90,0.3)" stroke-width="0.8"/>
+      <circle cx="78" cy="80" r="5.5" fill="#c4a35a"/>
+      <line x1="167" y1="30" x2="167" y2="130" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      <text x="190" y="74" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="21" font-weight="300" fill="white" letter-spacing="5">GUILHERME SUPERTI</text>
+      <line x1="190" y1="88" x2="570" y2="88" stroke="rgba(196,163,90,0.55)" stroke-width="0.8"/>
+      <text x="190" y="120" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="28" font-weight="bold" fill="white" letter-spacing="16">WEALTH</text>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow">Multi Family Office Independente</p>
+
+  <h1 class="hero-headline">
+    Transformar dinheiro em liberdade com<br>
+    <em>método, disciplina e verdade.</em>
+  </h1>
+
+  <p class="hero-sub">
+    Planejamento patrimonial claro, gestão de risco e informação organizada — para que cada decisão financeira seja consciente, previsível e alinhada à sua vida.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contato" class="btn-gold">Agendar Diagnóstico Gratuito</a>
+    <a href="#sobre" class="btn-outline-white">Conhecer a Proposta</a>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">Scroll<span></span></div>
+</section>
+
+
+<!-- ════════════════ STATS ════════════════ -->
+<div class="stats-band">
+  <div class="stat-item">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">Anos de Especialização</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">5</div>
+    <div class="stat-label">Especialidades</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">R$500k</div>
+    <div class="stat-label">Ticket Mínimo</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">100%</div>
+    <div class="stat-label">Independente &amp; Fiduciário</div>
+  </div>
+</div>
+
+
+<!-- ════════════════ SOBRE ════════════════ -->
+<section class="about-section" id="sobre">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <!-- Decorative gem mark -->
+        <svg viewBox="0 0 320 320" class="gem-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   style="stop-color:#004579;stop-opacity:1"/>
+              <stop offset="100%" style="stop-color:#001829;stop-opacity:1"/>
+            </linearGradient>
+          </defs>
+          <polygon points="160,8 312,160 160,312 8,160" fill="url(#gGrad)"/>
+          <polygon points="160,50 270,160 160,270 50,160" fill="none" stroke="rgba(196,163,90,0.3)" stroke-width="1"/>
+          <polygon points="160,100 220,160 160,220 100,160" fill="none" stroke="rgba(196,163,90,0.18)" stroke-width="1"/>
+          <line x1="160" y1="8"   x2="160" y2="312" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <line x1="8"   y1="160" x2="312" y2="160" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <circle cx="160" cy="160" r="7" fill="#c4a35a"/>
+          <text x="160" y="154" font-family="'Palatino Linotype','Book Antiqua',Palatino,serif" font-size="20" font-weight="300" fill="white" text-anchor="middle" letter-spacing="5" opacity="0.9">WEALTH</text>
+          <text x="160" y="174" font-family="'Inter',sans-serif" font-size="8" font-weight="400" fill="rgba(196,163,90,0.7)" text-anchor="middle" letter-spacing="4">INTELLIGENCE</text>
+        </svg>
+
+        <div class="blockquote-box">
+          <p>"Educamos sem prometer milagres. Executamos com consistência. Honramos a confiança com resultado real."</p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow">Sobre a Gestão</p>
+        <h2 class="sec-title">Inteligência financeira aplicada ao seu patrimônio</h2>
+        <div class="rule"></div>
+        <p class="lead">Guilherme Depieri Superti é especialista em planejamento patrimonial e otimização tributária com mais de 5 anos de atuação dedicada a famílias e profissionais de alta renda.</p>
+        <p class="lead" style="margin-top:16px;">Com experiência em ativos alternativos, criptoativos e blindagem patrimonial, oferece uma visão completa e independente — sem conflito de interesse, sem promessas vazias, com método e resultado comprovado.</p>
+        <p class="lead" style="margin-top:16px;">Como Multi Family Office independente, o compromisso é único: com o cliente.</p>
+        <div class="tag-row">
+          <span class="tag">Multimercado</span>
+          <span class="tag">Crédito Privado</span>
+          <span class="tag">Criptoativos</span>
+          <span class="tag">Offshore</span>
+          <span class="tag">Holding Familiar</span>
+          <span class="tag">Otimização Tributária</span>
+          <span class="tag">Private Equity</span>
+          <span class="tag">Blindagem Patrimonial</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════ ESPECIALIDADES ════════════════ -->
+<section class="services-section" id="especialidades">
+  <div class="section-inner">
+
+    <div class="services-header reveal">
+      <p class="eyebrow">Especialidades</p>
+      <h2 class="sec-title light">Uma gestão completa do<br>seu patrimônio</h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="svc-num">01</div>
+        <div class="svc-name">Multimercado</div>
+        <p class="svc-desc">Alocação diversificada e dinâmica entre classes de ativos para proteção e crescimento consistente do patrimônio em qualquer cenário.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">02</div>
+        <div class="svc-name">Crédito Privado</div>
+        <p class="svc-desc">Acesso a instrumentos de renda fixa estruturada — CRI, CRA, debêntures — com análise criteriosa de risco e retorno ajustado.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">03</div>
+        <div class="svc-name">Sucessório &amp;<br>Holding</div>
+        <p class="svc-desc">Estruturação jurídica para transferência eficiente de patrimônio, proteção familiar e economia tributária via holdings e fundos exclusivos.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">04</div>
+        <div class="svc-name">Internacional &amp;<br>Offshore</div>
+        <p class="svc-desc">Estratégias de internacionalização patrimonial com estruturas jurídicas adequadas para proteção, diversificação e planejamento global.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="svc-num">05</div>
+        <div class="svc-name">Private Equity</div>
+        <p class="svc-desc">Acesso seletivo a investimentos em empresas privadas com potencial de retornos superiores e descorrelação com o mercado de capitais.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ VALORES ════════════════ -->
+<section class="values-section" id="valores">
+  <div class="section-inner">
+
+    <div class="values-header reveal">
+      <p class="eyebrow">Nossos Valores</p>
+      <h2 class="sec-title">O que nos guia em cada decisão</h2>
+      <div class="rule center"></div>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-item reveal">
+        <div class="v-roman">I</div>
+        <div class="v-title">A Palavra Tem Lastro</div>
+        <p class="v-text">Prometer é fácil. Cumprir é o que nos constrói. Resultado sem pirotecnia.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="v-roman">II</div>
+        <div class="v-title">Disciplina que Protege</div>
+        <p class="v-text">Regras inegociáveis, gestão de risco e método claro. Consistência acima de hype.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="v-roman">III</div>
+        <div class="v-title">Clareza que Respeita</div>
+        <p class="v-text">Informação transparente, linguagem simples e educação aplicada. Sem enrolação.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="v-roman">IV</div>
+        <div class="v-title">Liberdade com Responsabilidade</div>
+        <p class="v-text">Dinheiro a serviço da vida, da família e da fé. Escolha com propósito.</p>
+      </div>
+      <div class="value-item reveal">
+        <div class="v-roman">V</div>
+        <div class="v-title">Status Silencioso, Resultado Real</div>
+        <p class="v-text">Presença quando importa, discrição no resto. Performance que fala por si.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════ MISSÃO ════════════════ -->
+<section class="mission-section">
+  <div class="mission-inner">
+    <p class="eyebrow reveal" style="text-align:center;">Nossa Missão</p>
+    <h2 class="mission-headline reveal">
+      Transformar dinheiro em liberdade com<br>
+      <span class="mission-highlight">método, disciplina e verdade.</span>
+    </h2>
+    <p class="mission-sub reveal">
+      Entregar planejamento claro, gestão de risco e informação organizada para que cada decisão financeira seja consciente, previsível e alinhada à vida do cliente. Proteger patrimônio, multiplicar resultado e dar ao cliente o direito de escolher com calma.
+    </p>
+  </div>
+</section>
+
+
+<!-- ════════════════ PARA QUEM ════════════════ -->
+<section class="target-section" id="para-quem">
+  <div class="section-inner">
+    <div class="target-grid">
+
+      <div>
+        <p class="eyebrow reveal">Para Quem É Isso</p>
+        <h2 class="sec-title reveal">Você chegou longe.<br>Mas nunca teve método.</h2>
+        <div class="rule reveal"></div>
+        <ul class="target-list">
+          <li class="reveal">Dono de empresa ou executivo de alto cargo com patrimônio entre R$300k e R$10M</li>
+          <li class="reveal">Profissional liberal de alta renda — médico, advogado, arquiteto — que ganha bem, mas não tem clareza de onde seu dinheiro está</li>
+          <li class="reveal">Herdeiro de patrimônio familiar sem estrutura de gestão definida</li>
+          <li class="reveal">Alguém que nunca teve planejamento financeiro sério: com metas, método e proteção real</li>
+          <li class="reveal">Quem quer proteger, organizar e multiplicar o patrimônio com transparência e sem conflito de interesse</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="cta-box">
+          <p class="cta-box-eyebrow">Diagnóstico Patrimonial</p>
+          <h3 class="cta-box-title">O primeiro passo é entender onde você está.</h3>
+          <p class="cta-box-text">Em uma conversa inicial sem compromisso, mapeamos seu patrimônio atual, seus objetivos e identificamos as principais oportunidades de proteção e crescimento.</p>
+          <a href="#contato" class="btn-gold">Quero Meu Diagnóstico</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════ CONTATO ════════════════ -->
+<section class="contact-section" id="contato">
+  <div class="section-inner">
+    <div class="contact-inner">
+
+      <p class="eyebrow reveal">Contato</p>
+      <h2 class="sec-title reveal">Vamos conversar sobre<br>o seu patrimônio</h2>
+      <div class="rule reveal center"></div>
+
+      <p class="contact-lead reveal">
+        Agenda limitada. Atendemos famílias e profissionais<br>com patrimônio a partir de <strong>R$500k</strong>.
+      </p>
+
+      <div class="form-wrap reveal">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Nome completo</label>
+              <input type="text" id="f-name" placeholder="Seu nome" required>
+            </div>
+            <div class="form-group">
+              <label for="f-email">E-mail</label>
+              <input type="email" id="f-email" placeholder="seu@email.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-phone">Telefone / WhatsApp</label>
+              <input type="tel" id="f-phone" placeholder="(00) 00000-0000">
+            </div>
+            <div class="form-group">
+              <label for="f-volume">Volume Patrimonial Aproximado</label>
+              <select id="f-volume">
+                <option value="" disabled selected>Selecione...</option>
+                <option>R$300k – R$500k</option>
+                <option>R$500k – R$1M</option>
+                <option>R$1M – R$3M</option>
+                <option>R$3M – R$10M</option>
+                <option>Acima de R$10M</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-msg">Como posso ajudar?</label>
+            <textarea id="f-msg" placeholder="Descreva brevemente sua situação patrimonial ou principal objetivo..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="fSubmit">Solicitar Diagnóstico Gratuito</button>
+          <div class="success-msg" id="successMsg">Mensagem recebida. Entraremos em contato em até 24 horas.</div>
+        </form>
+      </div>
+
+      <div class="or-line reveal">ou fale diretamente</div>
+
+      <a href="https://wa.me/5544991313883?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20patrimonial." class="wa-btn reveal" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Conversar pelo WhatsApp
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="220" height="57">
+        <polygon points="78,14 148,80 78,146 8,80" fill="white"/>
+        <polygon points="78,37 117,80 78,123 39,80" fill="#001829"/>
+        <circle cx="78" cy="80" r="5.5" fill="white"/>
+        <line x1="167" y1="30" x2="167" y2="130" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        <text x="190" y="74" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="21" font-weight="300" fill="white" letter-spacing="5">GUILHERME SUPERTI</text>
+        <line x1="190" y1="88" x2="570" y2="88" stroke="white" stroke-width="0.8" opacity="0.25"/>
+        <text x="190" y="120" font-family="'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif" font-size="28" font-weight="bold" fill="white" letter-spacing="16">WEALTH</text>
+      </svg>
+      <p class="footer-tagline">Inteligência Financeira</p>
+    </div>
+    <div class="footer-contact">
+      <p><a href="mailto:guilherme.superti@icloud.com">guilherme.superti@icloud.com</a></p>
+      <p><a href="https://wa.me/5544991313883">(44) 99131-3883</a></p>
+      <p style="margin-top:20px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Multi Family Office Independente</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Guilherme Superti Wealth. Todos os direitos reservados.</p>
+    <p class="footer-disc">As informações deste site têm caráter informativo e não constituem oferta ou recomendação de investimento. Investimentos envolvem riscos e podem resultar em perda do capital investido.</p>
+  </div>
+</footer>
+
+<!-- ════════════════ FLOATING WHATSAPP ════════════════ -->
+<a href="https://wa.me/5544991313883?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20patrimonial." class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+
+<script>
+  // ── HERO BEAMS ANIMATION ──────────────────────────────────────────
+  (function () {
+    const canvas = document.getElementById('heroCanvas');
+    const ctx    = canvas.getContext('2d');
+    const TOTAL  = 30;
+    let beams    = [];
+    let raf;
+
+    // Brand palette:
+    //   Navy  → hue ≈ 210–222  (matches #004579)
+    //   Gold  → hue ≈  36–44   (matches #c4a35a)
+    // ~75 % navy beams, ~25 % gold beams for a premium feel
+    function makeBeam(w, h) {
+      const gold  = Math.random() < 0.28;
+      return {
+        x:          Math.random() * w * 1.5 - w * 0.25,
+        y:          Math.random() * h * 1.5 - h * 0.25,
+        width:      30  + Math.random() * 70,
+        length:     h   * 2.5,
+        angle:      -35 + Math.random() * 10,
+        speed:      0.5 + Math.random() * 1.1,
+        opacity:    gold ? 0.10 + Math.random() * 0.10
+                         : 0.14 + Math.random() * 0.16,
+        hue:        gold ? 36  + Math.random() * 10
+                         : 208 + Math.random() * 16,
+        sat:        gold ? 72  : 88,
+        lit:        gold ? 62  : 66,
+        pulse:      Math.random() * Math.PI * 2,
+        pulseSpeed: 0.018 + Math.random() * 0.028,
+      };
+    }
+
+    function resetBeam(b, i, w, h) {
+      const col     = i % 3;
+      const spacing = w / 3;
+      b.y           = h + 120;
+      b.x           = col * spacing + spacing / 2 + (Math.random() - 0.5) * spacing * 0.5;
+      b.width       = 90  + Math.random() * 90;
+      b.speed       = 0.4 + Math.random() * 0.5;
+      const gold    = Math.random() < 0.28;
+      b.hue         = gold ? 36 + Math.random() * 10 : 208 + Math.random() * 16;
+      b.sat         = gold ? 72 : 88;
+      b.lit         = gold ? 62 : 66;
+      b.opacity     = gold ? 0.09 + Math.random() * 0.09
+                           : 0.12 + Math.random() * 0.14;
+    }
+
+    function drawBeam(b) {
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.angle * Math.PI / 180);
+
+      const po  = b.opacity * (0.8 + Math.sin(b.pulse) * 0.2);
+      const col = `hsla(${b.hue},${b.sat}%,${b.lit}%`;
+      const g   = ctx.createLinearGradient(0, 0, 0, b.length);
+      g.addColorStop(0.00, `${col},0)`);
+      g.addColorStop(0.08, `${col},${po * 0.4})`);
+      g.addColorStop(0.40, `${col},${po})`);
+      g.addColorStop(0.60, `${col},${po})`);
+      g.addColorStop(0.92, `${col},${po * 0.4})`);
+      g.addColorStop(1.00, `${col},0)`);
+
+      ctx.fillStyle = g;
+      ctx.fillRect(-b.width / 2, 0, b.width, b.length);
+      ctx.restore();
+    }
+
+    function resize() {
+      const dpr    = window.devicePixelRatio || 1;
+      const w      = window.innerWidth;
+      const h      = window.innerHeight;
+      canvas.width  = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width  = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.scale(dpr, dpr);
+      beams = Array.from({ length: TOTAL }, () => makeBeam(w, h));
+    }
+
+    function animate() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = 'blur(35px)';
+
+      beams.forEach((b, i) => {
+        b.y     -= b.speed;
+        b.pulse += b.pulseSpeed;
+        if (b.y + b.length < -100) resetBeam(b, i, w, h);
+        drawBeam(b);
+      });
+
+      raf = requestAnimationFrame(animate);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    animate();
+  })();
+  // ─────────────────────────────────────────────────────────────────
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Scroll-reveal with stagger
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), idx * 70);
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk) {
+      const btn = document.getElementById('fSubmit');
+      btn.style.outline = '2px solid #b33';
+      setTimeout(() => btn.style.outline = '', 2000);
+      return;
+    }
+
+    const phone  = document.getElementById('f-phone').value.trim();
+    const volume = document.getElementById('f-volume').value;
+    const msg    = document.getElementById('f-msg').value.trim();
+
+    const wa = encodeURIComponent(
+      `Olá, Guilherme! Me chamo ${name}.\n` +
+      `E-mail: ${email}\n` +
+      (phone  ? `Telefone: ${phone}\n`   : '') +
+      (volume ? `Patrimônio: ${volume}\n`: '') +
+      (msg    ? `Mensagem: ${msg}`        : 'Gostaria de agendar um diagnóstico patrimonial.')
+    );
+
+    const btn = document.getElementById('fSubmit');
+    btn.disabled = true;
+    btn.textContent = 'Redirecionando…';
+
+    setTimeout(() => {
+      window.open('https://wa.me/5544991313883?text=' + wa, '_blank');
+      document.getElementById('successMsg').classList.add('show');
+      btn.textContent = 'Mensagem Enviada';
+    }, 600);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Phone mask
+  document.getElementById('f-phone').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '').slice(0, 11);
+    if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+    else               v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    this.value = v;
+  });
+</script>
+
+</body>
+</html>

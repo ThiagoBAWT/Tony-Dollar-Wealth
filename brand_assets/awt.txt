@@ -1,0 +1,134 @@
+Crie uma landingpage para um escritório financeiro independente (MFO/assessoria).
+
+ - / → Página Inicial (Home)
+ - /modelo → Nosso Modelo
+ - /solucoes → Nossas Soluções
+ - /Especialidades
+ - /contato → Contato A navbar deve estar presente em todas as páginas com os links:
+
+
+Caso a empresa tenha diferenciais, valores e visão da marca, crie uma nova rota para uma nova página chamada: “Nossa Visão e Valores”
+
+Se a marca não tiver missão, valores visão ou slogan não crie por mim, deixe que eu estabeleça, faça sem
+
+
+DADOS DO ESCRITÓRIO
+Nome Completo: Marcus Vinicius Esteves Nunes
+E-mail: marcusnunes@aurionwealth.com.br
+WhatsApp: 5519999605777
+Nome da Marca: AURION Wealth
+Cor Preferida: segue manual anexo
+
+
+IDENTIDADE VISUAL
+
+Não misture por exemplo azul e amarelo/ azul e dourado/ verde e vermelho/ etc, ah não ser que seja pedido;
+Utilize como cor de destaque uma cor mais clara derivada da cor escolhida
+
+Faça um logo e um ícone seguindo as cores preferidas para o site.
+
+Coloque a logo a direita do texto no Hero.
+
+O nome da marca sempre deve conter Wealth no final. Caso a marca não coloque o Wealth, coloque para mim.
+
+Caso a marca tenha slogan, adicione este em uma faixa abaixo do logo no hero
+
+A logo do hero sempre deve ter a palavra Wealth também. A logo deve destoar do fundo
+
+Em todas as páginas, inclusive a home, deve ter primordialmente a cor primária escolhida, ela deve ser predominante no site.
+
+HOME ( / ) ###
+ Hero (tela cheia)
+ Headline:
+"Multiplique seu patrimônio com gestão profissional, estratégia clara e zero conflito de interesses. Seu patrimônio bem cuidado, com disciplina e visão de longo prazo."
+
+
+
+ Bloco de credibilidade (abaixo do hero) - 100% independente de bancos e corretoras - Gestão personalizada para cada cliente
+
+ Prévia dos Diferenciais (4 cards em grid) - Independência total — Sem vínculo com bancos ou corretoras. Trabalhamos exclusivamente para você.
+
+ - Visão de longo prazo — Estratégias pensadas para construir e preservar patrimônio ao longo de gerações.
+
+ - Atendimento personalizado — Cada cliente tem um plano único, construído com base nos seus objetivos reais.
+
+ - Transparência absoluta — Sem letra miúda, sem conflito de interesses, sem surpresas.
+
+CTA final da home Título: "Pronto para dar o próximo passo?" Botão: "Falar com Banker" → WhatsApp
+
+
+NOSSO MODELO
+
+Texto principal (blockquote destacado):
+
+"Subtítulo:
+
+"Na [NOME DO ESCRITÓRIO] você será atendido no modelo de carteira administrada, a forma mais eficiente de investir com estratégia, disciplina e acompanhamento profissional."
+
+Paragrafo de apoio: “Nesse modelo, você conta com uma gestora especializada que cuida das decisões do dia a dia da sua carteira, sempre com base em um plano personalizado, construído de acordo com seus objetivos, prazos e perfil de risco.
+
+Na prática, a equipe de profissionais trabalha exclusivamente para você, sem vínculo comercial com banco ou corretora e sem conflito de interesses.”
+
+(3 passos em linha, numerados)
+ 1. Diagnóstico patrimonial completo
+ 2. Construção do plano personalizado
+ 3. Gestão contínua e relatórios transparentes
+
+
+PÁGINA 3 — SOLUÇÕES ( /solucoes ) ### Hero da página Título: "Nossas Soluções" Subtítulo: "Soluções completas para quem leva o patrimônio a sério." ### 7 serviços em cards grandes (grid 2 colunas no desktop, 1 no mobile) Cada card tem: ícone relevante, título em destaque, descrição completa e um sutil separador 1. Gestão de Investimentos Estratégias avançadas e personalizadas que maximizam retornos e minimizam riscos, sempre alinhadas aos seus objetivos financeiros de curto, médio e longo prazo. Monitoramento contínuo e rebalanceamento inteligente da carteira. 2. Soluções para Empresas Estruturação de crédito, otimização tributária e organização financeira para pessoas jurídicas. Ajudamos sua empresa a crescer de forma sustentável, com soluções sob medida para cada etapa do negócio. 3. Seguro Whole Life Proteção patrimonial e sucessória de longo prazo. O Whole Life garante tranquilidade familiar com valor acumulado, cobertura vitalícia e eficiência no planejamento sucessório. 4. Previdência Privada Planejamento de aposentadoria com soluções sob medida, combinando eficiência tributária e rentabilidade consistente para garantir um futuro financeiro seguro e tranquilo. 5. Câmbio Operações internacionais com taxas competitivas, agilidade e suporte dedicado para clientes que movimentam capital em moeda estrangeira, com menos burocracia e máxima segurança. 6. Consórcios Solução planejada de aquisição patrimonial sem juros, ideal para clientes que buscam previsibilidade e disciplina financeira na conquista de bens de alto valor. 7. Crédito Linhas de crédito estruturadas para pessoas físicas e jurídicas, com condições personalizadas para alavancar oportunidades e otimizar o fluxo de caixa. ### Rodapé da seção (destaque tipográfico) "Tudo sob uma única estratégia, que reduz riscos e traz previsibilidade."
+
+"Tudo sob uma única estratégia, que reduz riscos e traz previsibilidade."
+
+Adicione as especialidades de forma elegante, não listada e não numerada (para não parecer ordem de competência) no final da mesma página
+
+ 4. POR QUE NOS ESCOLHER
+Label: "Nossos Diferenciais"
+
+4 diferenciais em grid com ícone:
+
+Independência total — Sem vínculo com bancos ou corretoras. Trabalhamos exclusivamente para você.
+
+Visão de longo prazo — Estratégias pensadas para construir e preservar patrimônio ao longo de gerações.
+
+Atendimento personalizado — Cada cliente tem um plano único, construído com base nos seus objetivos reais.
+
+Transparência absoluta — Sem letra miúda, sem conflito de interesses, sem surpresas.
+
+5. CONTATO
+Label: "Contato"
+
+Título: "Conheça sua nova equipe de gestão financeira profissional"
+
+Texto:
+
+"Altere o texto de contato para:
+
+"[NOME DO LÍDER] lidera a equipe da [NOME DO ESCRITÓRIO], pronta para criar uma estratégia personalizada que respeita os seus objetivos, valores e momento de vida.
+
+Entre em contato conosco para uma conversa estratégica. Vamos juntos construir o caminho para a sua prosperidade financeira com inteligência, tecnologia e visão de longo prazo."
+
+Exibir:
+
+📧 [EMAIL]
+
+📞 [NÚMERO]
+
+Botão "Falar no WhatsApp" → link: https://wa.me/55[NÚMERO SEM FORMATAÇÃO]
+
+6. FOOTER
+Nome do escritório e tagline: "Gestão patrimonial com propósito."
+
+Links: Início | Modelo | Soluções | Contato
+
+Disclaimer: [Nome da Marca] é um escritório MFO Powered by AWT / Gestora CVM CNPJ 35.137.445/0001-00
+
+
+Copyright: © 2026 [NOME DO ESCRITÓRIO]. Todos os direitos reservados.
+
+
+(Nas áreas que contenham "nome do líder" e "nome do escritório" em colchetes, substitua pelo nome completo e o nome do escritório enviados acima)
+
+(No caso de mais de 1 líder do escritório, coloque o numero, email e nome de todos enviados)
+
+
+
